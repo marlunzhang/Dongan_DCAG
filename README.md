@@ -103,6 +103,7 @@ PY
      R="$HOME/.dcf-workbench"
      "$R/venv/bin/python" -B packaging/build_bundles.py --target all --output-dir "$R/dist" --cache-dir "$R/build-cache"
      ```
+   - **GitHub Actions 自动发布 Release（`.github/workflows/release.yml`）**：推送版本标签（如 `git tag v0.1.0 && git push origin v0.1.0`）或在仓库 Actions 页面手动触发 `Build & Publish Offline Release`，即可自动运行测试与红线审计、构建并实测 Windows / macOS 离线便携包，自动创建 Release 并上传双端 `.zip` 与 `SHA256SUMS.txt`。
    - 配套文档：[packaging/离线模型准备指引.md](packaging/离线模型准备指引.md)（本机 Ollama 与 `qwen2.5:7b` / `qwen2.5:14b` 离线导出导入 1 页速查）、[packaging/现场安全红线自检清单.md](packaging/现场安全红线自检清单.md)。
 2. **便携环境变量约定**：
    - `DCF_HOME`：便携包根目录（启动脚本自动指向当前解压目录），自动将项目数据落至 `$DCF_HOME/data/projects`、团队规则包落至 `$DCF_HOME/data/rule_packs/custom`、外置驱动指向 `$DCF_HOME/drivers`。

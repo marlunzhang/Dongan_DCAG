@@ -11,6 +11,7 @@ import shutil
 import stat
 import subprocess
 import sys
+import tomllib
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -22,7 +23,17 @@ ROOT = Path(__file__).resolve().parents[1]
 PACKAGING_DIR = ROOT / "packaging"
 WIN_PYTHON_VERSION = "3.12.10"
 WIN_EMBED_URL = f"https://www.python.org/ftp/python/{WIN_PYTHON_VERSION}/python-{WIN_PYTHON_VERSION}-embed-amd64.zip"
-APP_VERSION = "0.1.0"
+
+
+def _read_app_version() -> str:
+    try:
+        data = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+        return str(data["project"]["version"])
+    except Exception:
+        return "0.1.0"
+
+
+APP_VERSION = _read_app_version()
 
 
 def _sha256(path: Path) -> str:
@@ -105,7 +116,7 @@ def unpack_wheel_to_site_packages(wheel_path: Path, site_packages: Path) -> None
             else:
                 rel = Path(*parts)
             target = (site_packages / rel).resolve()
-            if not str(target).startswith(str(resolved_root)):
+            if not target.is_relative_to(resolved_root):
                 raise ValueError(f"Wheel 解压越界：{info.filename}")
             target.parent.mkdir(parents=True, exist_ok=True)
             with zf.open(info, "r") as src_f, target.open("wb") as dst_f:

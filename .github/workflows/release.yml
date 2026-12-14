@@ -1,0 +1,222 @@
+name: Build & Publish Offline Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release 标签名（留空则自动按 pyproject.toml 版本生成，如 v0.1.0）"
+        required: false
+        default: ""
+      prerelease:
+        description: "标记为预发布版（Pre-release）"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONUTF8: "1"
+
+jobs:
+  verify:
+    name: Verify Frontend, Pytest & Security Redlines
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Type-check & build offline frontend
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund --ignore-scripts
+          npm run build
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install workbench & dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --no-compile ".[dev]"
+
+      - name: Run full pytest suite
+        run: pytest -q
+
+      - name: Run field security redline audit
+        run: |
+          command -v lsof >/dev/null 2>&1 || (sudo apt-get update && sudo apt-get install -y lsof)
+          python -B packaging/verify_redlines.py
+
+  build-windows:
+    name: Build & Smoke-Test Windows Portable Bundle
+    needs: verify
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build Windows x64 portable zip (Python 3.12 Embeddable)
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          python -B packaging/build_bundles.py --target win-amd64 --output-dir dist --cache-dir build-cache
+
+      - name: Smoke-test unpacked Windows portable bundle
+        shell: pwsh
+        run: |
+          $zip = Get-ChildItem dist\*-win-amd64.zip | Select-Object -First 1
+          Expand-Archive -Path $zip.FullName -DestinationPath smoke-win -Force
+          $root = Join-Path smoke-win $zip.BaseName
+          $py = Join-Path $root "runtime\python\python.exe"
+          $env:DCF_HOME = $root
+          $env:DCF_OPEN_BROWSER = "0"
+          & $py -B -m app.collectors.cli drivers --json | Out-Host
+          $proc = Start-Process -FilePath $py -ArgumentList "-B","-m","app.main" -RedirectStandardOutput "smoke-win\stdout.log" -RedirectStandardError "smoke-win\stderr.log" -PassThru -NoNewWindow
+          try {
+            $url = $null
+            for ($i = 0; $i -lt 40; $i++) {
+              Start-Sleep -Milliseconds 250
+              if (Test-Path "smoke-win\stdout.log") {
+                $txt = Get-Content "smoke-win\stdout.log" -Raw -Encoding UTF8
+                if ($txt -match "http://127\.0\.0\.1:\d+") {
+                  $url = $Matches[0]
+                  break
+                }
+              }
+            }
+            if (-not $url) { throw "Windows portable bundle did not emit 127.0.0.1 URL" }
+            $resp = Invoke-RestMethod -Uri "$url/api/health" -TimeoutSec 5
+            if ($resp.status -ne "ok") { throw "Unexpected health status: $($resp | ConvertTo-Json)" }
+            Write-Host "WIN_SMOKE_OK: $url"
+          } finally {
+            if ($proc -and -not $proc.HasExited) { Stop-Process -Id $proc.Id -Force }
+          }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-bundle
+          path: dist/*-win-amd64.zip
+          if-no-files-found: error
+
+  build-macos:
+    name: Build & Smoke-Test macOS Portable Bundle
+    needs: verify
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build macOS arm64 offline zip
+        run: |
+          python -m pip install --upgrade pip
+          python -B packaging/build_bundles.py --target macos --output-dir dist --cache-dir build-cache
+
+      - name: Smoke-test unpacked macOS offline bundle
+        run: |
+          zip_file="$(ls dist/*-macos-*.zip | head -n 1)"
+          mkdir -p smoke-mac
+          unzip -q "$zip_file" -d smoke-mac
+          bundle_dir="$(find smoke-mac -maxdepth 1 -mindepth 1 -type d | head -n 1)"
+          chmod +x "$bundle_dir/启动工作台.command" "$bundle_dir/dcf-collect.sh"
+          DCF_OPEN_BROWSER=0 HTTP_PROXY="http://127.0.0.1:1" HTTPS_PROXY="http://127.0.0.1:1" \
+            "$bundle_dir/启动工作台.command" > smoke-mac/run.log 2>&1 &
+          pid=$!
+          trap 'kill $pid 2>/dev/null || true' EXIT
+          url=""
+          for _ in $(seq 1 60); do
+            url="$(grep -Eo 'http://127\.0\.0\.1:[0-9]+' smoke-mac/run.log | head -n 1 || true)"
+            if [ -n "$url" ]; then break; fi
+            sleep 0.5
+          done
+          test -n "$url" || (cat smoke-mac/run.log && exit 1)
+          curl --noproxy '*' -fsS "$url/api/health" | grep '"status":"ok"'
+          "$bundle_dir/dcf-collect.sh" drivers --json | head -n 12
+          echo "MAC_SMOKE_OK: $url"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-bundle
+          path: dist/*-macos-*.zip
+          if-no-files-found: error
+
+  publish-release:
+    name: Create GitHub Release
+    needs: [build-windows, build-macos]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: "*-bundle"
+          path: release-assets
+          merge-multiple: true
+
+      - name: Compute SHA-256 checksums & publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_TAG: ${{ github.event.inputs.tag }}
+          IS_PRERELEASE: ${{ github.event.inputs.prerelease }}
+        run: |
+          set -euo pipefail
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            TAG="${GITHUB_REF_NAME}"
+          elif [ -n "${INPUT_TAG}" ]; then
+            TAG="${INPUT_TAG}"
+          else
+            VER="$(python3 -c "import tomllib, pathlib; print(tomllib.loads(pathlib.Path('pyproject.toml').read_text('utf-8'))['project']['version'])")"
+            TAG="v${VER}"
+          fi
+
+          (cd release-assets && sha256sum *.zip > SHA256SUMS.txt)
+          cat release-assets/SHA256SUMS.txt
+
+          cat > release-notes.md <<'EOF'
+          ## 数据分类分级现场交付工作台（离线便携版）
+
+          单机便携、断网可用、硬绑定 `127.0.0.1` 回环端口，内置 6 套行业分类分级底板、三级混合语义研判引擎、万级字段复核台、业务确认版 Excel 往返同步、多系统 `.dcpack.zip` 安全合并及 4 类标准化交付物。
+
+          ### 附件说明
+          - `*-win-amd64.zip`：**Windows 10/11 离线一键启动包（主力）**——内嵌 Python 3.12 Embeddable 与全量预装依赖，解压后直接双击 `启动工作台.bat` 即可使用（无需安装 Python，无需联网）。
+          - `*-macos-*.zip`：**macOS 离线便携包**——内置全量离线 `wheelhouse/`，解压后双击 `启动工作台.command` 首次自动离线初始化环境并打开工作台。
+          - `SHA256SUMS.txt`：安装包完整性校验值。
+
+          ### 现场安全红线
+          - 仅监听 `127.0.0.1` 本机回环端口，零外链静态前端，零遥测。
+          - 数据库密码与远程 LLM API Key 仅驻留进程内存；可选内存小样本抽样用后即毁，零落盘、零日志、不进 LLM。
+          - 离线本机模型（Ollama `qwen2.5:7b` / `qwen2.5:14b`）准备步骤见压缩包内 `docs/离线模型准备指引.md`。
+          EOF
+
+          EXTRA_FLAGS=""
+          if [ "${IS_PRERELEASE}" = "true" ]; then
+            EXTRA_FLAGS="--prerelease"
+          fi
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" release-assets/* --clobber
+            gh release edit "$TAG" --notes-file release-notes.md
+          else
+            gh release create "$TAG" release-assets/* \
+              --title "数据分类分级现场交付工作台 ${TAG}" \
+              --notes-file release-notes.md \
+              ${EXTRA_FLAGS}
+          fi
