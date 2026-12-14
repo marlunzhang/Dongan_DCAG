@@ -1,0 +1,1045 @@
+meta:
+  pack_id: transport_jtt1522
+  name: 交通运输
+  version: '1.0'
+  base_standards:
+  - JT/T 1522-2024
+  - GB/T 43697-2024
+  encoding_pattern: JT-{SEQ}
+  notes: 交通行业级别与措施依据第 4、5 章。分类按表 1、表 2 和附录 A 的示例整理，危货运输等扩展场景由项目复核。 分类代码、识别词库、预警值和默认级别供人工校核。
+  source_packs: []
+taxonomy:
+- code: JT-ID
+  l1: 从业与服务
+  l2: 个人信息
+  l3: 证件号码
+  description: 身份证号码、护照号码等自然人身份标识
+  default_industry_level: T3
+  default_flags:
+    is_pi: true
+    is_sensitive_pi: true
+    is_public_data: false
+  basis: JT/T 1522-2024 附录 A、GB/T 43697-2024 附录 B（项目识别建议）
+- code: JT-PHONE
+  l1: 从业与服务
+  l2: 个人信息
+  l3: 联系电话
+  description: 自然人的移动电话及联系号码
+  default_industry_level: T2
+  default_flags:
+    is_pi: true
+    is_sensitive_pi: false
+    is_public_data: false
+  basis: JT/T 1522-2024 附录 A、GB/T 43697-2024 附录 B（项目识别建议）
+- code: JT-NAME
+  l1: 从业与服务
+  l2: 个人信息
+  l3: 个人姓名
+  description: 服务对象、经办人或联系人的真实姓名
+  default_industry_level: T2
+  default_flags:
+    is_pi: true
+    is_sensitive_pi: false
+    is_public_data: false
+  basis: JT/T 1522-2024 附录 A、GB/T 43697-2024 附录 B（项目识别建议）
+- code: JT-ADDR
+  l1: 从业与服务
+  l2: 个人信息
+  l3: 居住地址
+  description: 住址、收件地址等个人联系地址
+  default_industry_level: T2
+  default_flags:
+    is_pi: true
+    is_sensitive_pi: false
+    is_public_data: false
+  basis: JT/T 1522-2024 附录 A、GB/T 43697-2024 附录 B（项目识别建议）
+- code: JT-CARD
+  l1: 从业与服务
+  l2: 个人信息
+  l3: 金融账户
+  description: 银行卡号、结算账户等个人金融账户标识
+  default_industry_level: T3
+  default_flags:
+    is_pi: true
+    is_sensitive_pi: true
+    is_public_data: false
+  basis: JT/T 1522-2024 附录 A、GB/T 43697-2024 附录 B（项目识别建议）
+- code: JT-AUTH
+  l1: 从业与服务
+  l2: 个人信息
+  l3: 身份鉴别
+  description: 个人账户登录密码、口令及关联鉴别信息
+  default_industry_level: T3
+  default_flags:
+    is_pi: true
+    is_sensitive_pi: true
+    is_public_data: false
+  basis: JT/T 1522-2024 附录 A、GB/T 43697-2024 附录 B（项目识别建议）
+- code: JT-BIO
+  l1: 从业与服务
+  l2: 个人信息
+  l3: 生物识别
+  description: 可识别自然人的面部、指纹、虹膜和声纹特征
+  default_industry_level: T3
+  default_flags:
+    is_pi: true
+    is_sensitive_pi: true
+    is_public_data: false
+  basis: JT/T 1522-2024 附录 A、GB/T 43697-2024 附录 B（项目识别建议）
+- code: JT-MED
+  l1: 从业与服务
+  l2: 个人信息
+  l3: 医疗健康
+  description: 就诊、诊断、病历和疾病史等个人医疗记录
+  default_industry_level: T3
+  default_flags:
+    is_pi: true
+    is_sensitive_pi: true
+    is_public_data: false
+  basis: JT/T 1522-2024 附录 A、GB/T 43697-2024 附录 B（项目识别建议）
+- code: JT-TRACK
+  l1: 从业与服务
+  l2: 个人信息
+  l3: 行踪轨迹
+  description: 个人连续位置、出行轨迹和特定时点定位记录
+  default_industry_level: T3
+  default_flags:
+    is_pi: true
+    is_sensitive_pi: true
+    is_public_data: false
+  basis: JT/T 1522-2024 附录 A、GB/T 43697-2024 附录 B（项目识别建议）
+- code: JT-USCC
+  l1: 从业与服务
+  l2: 运输企业
+  l3: 统一社会信用代码
+  description: 法人或其他组织的统一社会信用标识
+  default_industry_level: T2
+  default_flags:
+    is_pi: false
+    is_sensitive_pi: false
+    is_public_data: false
+  basis: JT/T 1522-2024 附录 A、GB/T 43697-2024 附录 A（项目识别建议）
+- code: JT-MAIL
+  l1: 从业与服务
+  l2: 个人信息
+  l3: 电子邮箱
+  description: 自然人日常联系使用的电子邮箱
+  default_industry_level: T2
+  default_flags:
+    is_pi: true
+    is_sensitive_pi: false
+    is_public_data: false
+  basis: JT/T 1522-2024 附录 A、GB/T 43697-2024 附录 B（项目识别建议）
+- code: JT-QUAL
+  l1: 从业与服务
+  l2: 人员资质
+  l3: 驾驶资格
+  description: 道路运输从业资格类别、证号和有效期
+  default_industry_level: T2
+  default_flags:
+    is_pi: true
+    is_sensitive_pi: false
+    is_public_data: false
+  basis: JT/T 1522-2024 附录 A 表 A.2
+- code: JT-PLATE
+  l1: 道路运输
+  l2: 车辆运行
+  l3: 号牌标识
+  description: 车辆号牌，与时间和位置关联时核查轨迹风险
+  default_industry_level: T2
+  default_flags:
+    is_pi: false
+    is_sensitive_pi: false
+    is_public_data: false
+  basis: JT/T 1522-2024 表 1
+- code: JT-CARGO
+  l1: 道路运输
+  l2: 货运管理
+  l3: 危险货物运输
+  description: 危货运输运单及流向，按实际影响评估
+  default_industry_level: T3
+  default_flags:
+    is_pi: false
+    is_sensitive_pi: false
+    is_public_data: false
+  basis: JT/T 1522-2024 表 2、4.5.1（项目场景）
+- code: JT-ROAD
+  l1: 交通基础设施
+  l2: 公路设施
+  l3: 养护与运行
+  description: 公路养护和关键设施运行状态记录
+  default_industry_level: T3
+  default_flags:
+    is_pi: false
+    is_sensitive_pi: false
+    is_public_data: false
+  basis: JT/T 1522-2024 表 1、表 2
+- code: JT-PUBLIC
+  l1: 道路运输
+  l2: 公共出行
+  l3: 班次公告
+  description: 已公开的公共交通线路与班次信息
+  default_industry_level: T1
+  default_flags:
+    is_pi: false
+    is_sensitive_pi: false
+    is_public_data: false
+  basis: JT/T 1522-2024 表 1、4.5.2（项目场景）
+- code: JT-SHIP
+  l1: 水路运输
+  l2: 水运工程
+  l3: 建设信息
+  description: 水运工程的建设项目及进度
+  default_industry_level: T2
+  default_flags:
+    is_pi: false
+    is_sensitive_pi: false
+    is_public_data: false
+  basis: JT/T 1522-2024 表 1、附录 A 表 A.2
+- code: JT-SAFETY
+  l1: 安全生产
+  l2: 举报管理
+  l3: 举报信息
+  description: 安全生产举报详情等需限制范围的信息
+  default_industry_level: T3
+  default_flags:
+    is_pi: true
+    is_sensitive_pi: false
+    is_public_data: false
+  basis: JT/T 1522-2024 附录 A 表 A.2
+grading_framework:
+  industry_levels:
+  - code: T1
+    rank: 1
+    name: 一般1级
+    impact: 不会危害个人与组织合法权益
+    access: 可以公开，先评估数据量和关联风险
+  - code: T2
+    rank: 2
+    name: 一般2级
+    impact: 可能轻微危害个人或组织合法权益
+    access: 内部或关联方使用，对外先授权
+  - code: T3
+    rank: 3
+    name: 一般3级
+    impact: 严重危害个人或组织合法权益，或轻微危害经济运行、社会稳定、公共健康和安全
+    access: 授权内部访问，对外严格审批评估
+  - code: IMP
+    rank: 4
+    name: 重要数据
+    impact: 直接轻微危害国家安全，或严重危害经济运行、社会稳定、公共健康和安全等
+    access: 不公开，细粒度授权
+  - code: CORE
+    rank: 5
+    name: 核心数据
+    impact: 直接严重危害国家安全或经国家有关部门评估确定
+    access: 限定处理范围，按主管部门要求核定
+  gb_mapping:
+    T1:
+      gb_level: general
+      gb_sub_level: 1
+      review_options: []
+      basis: JT/T 1522-2024 4.5.1、4.5.2
+    T2:
+      gb_level: general
+      gb_sub_level: 2
+      review_options: []
+      basis: JT/T 1522-2024 4.5.1、4.5.2
+    T3:
+      gb_level: general
+      gb_sub_level: 3
+      review_options: []
+      basis: JT/T 1522-2024 4.5.1、4.5.2
+    IMP:
+      gb_level: important
+      review_options: []
+      basis: JT/T 1522-2024 4.5.1、4.5.2
+    CORE:
+      gb_level: core
+      review_options: []
+      basis: JT/T 1522-2024 4.5.1、4.5.2
+  floor_rules:
+  - condition: is_pi
+    min_level: T2
+    basis: JT/T 1522-2024 4.5.3.1
+  - condition: is_sensitive_pi
+    min_level: T3
+    basis: JT/T 1522-2024 4.5.3.1
+  - condition: no_share
+    min_level: T3
+    basis: GB/T 43697-2024 H.4（结合主标准的项目建议）
+  - condition: no_open
+    min_level: T3
+    basis: GB/T 43697-2024 H.4（结合主标准的项目建议）
+  - condition: restricted_share
+    min_level: T2
+    basis: GB/T 43697-2024 H.4（结合主标准的项目建议）
+  - condition: restricted_open
+    min_level: T2
+    basis: GB/T 43697-2024 H.4（结合主标准的项目建议）
+  general_templates: []
+  public_attributes: []
+detection_clues:
+- cat_code: JT-ID
+  field_name_keywords:
+  - 身份证
+  - 身份证号
+  - 证件号码
+  - id_card
+  - idcard
+  - id_number
+  - identity_no
+  - sfzh
+  - sfzhm
+  - zjhm
+  field_name_regex:
+  - (?i)^(?:sfzhm?|zjhm|id_?card(?:_?no)?|identity_no)$
+  exclude_keywords:
+  - 证件类型
+  - type
+  - id_type
+  sample_value_regex:
+  - tag: cn_id_card
+    pattern: ^[1-9]\d{5}(?:18|19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])\d{3}[\dXx]$
+    threshold: 0.95
+    checksum: cn_id_card
+  semantic_guide: 有证件号码含义时识别，单独的证件类型不匹配。
+- cat_code: JT-PHONE
+  field_name_keywords:
+  - 手机号码
+  - 手机号
+  - 联系电话
+  - mobile
+  - mobile_phone
+  - cell_phone
+  - phone_no
+  - sjh
+  - sjhm
+  - lxdh
+  field_name_regex:
+  - (?i)^(?:\w+_)?(?:sjhm?|lxdh|mobile(?:_?phone)?|phone(?:_?no)?)$
+  exclude_keywords:
+  - 座机区号
+  - 区号
+  - 校验状态
+  - phone_status
+  sample_value_regex:
+  - tag: cn_phone
+    pattern: ^(?:\+?86[- ]?)?1[3-9]\d{9}$
+    threshold: 0.9
+  semantic_guide: 关注个人联系方式，设备序列号或区号不匹配。
+- cat_code: JT-NAME
+  field_name_keywords:
+  - 姓名
+  - 客户姓名
+  - 姓名全称
+  - real_name
+  - full_name
+  - person_name
+  - khxm
+  - xm
+  field_name_regex:
+  - (?i)^(?:xm|khxm|real_?name|full_?name|person_?name)$
+  exclude_keywords:
+  - 系统名称
+  - 企业名称
+  - user_name
+  - table_name
+  - company_name
+  sample_value_regex: []
+  semantic_guide: 仅匹配自然人姓名，排除账户别名和组织名。
+- cat_code: JT-ADDR
+  field_name_keywords:
+  - 住址
+  - 家庭地址
+  - 居住地址
+  - 通讯地址
+  - home_address
+  - residence_address
+  - jtdz
+  - txdz
+  - zzdz
+  field_name_regex:
+  - (?i)^(?:jtdz|txdz|zzdz|home_?addr(?:ess)?)$
+  exclude_keywords:
+  - ip地址
+  - ip_address
+  - mac_address
+  - url
+  - 办公地址
+  sample_value_regex: []
+  semantic_guide: 识别自然人地址，排除网络地址和公共办公地点。
+- cat_code: JT-CARD
+  field_name_keywords:
+  - 银行卡号
+  - 银行账号
+  - bank_card
+  - card_no
+  - bank_account
+  - yhkh
+  - yhzh
+  field_name_regex:
+  - (?i)^(?:yhkh|yhzh|bank_?(?:card|account)(?:_?no)?)$
+  exclude_keywords:
+  - 卡种
+  - 身份证
+  - card_type
+  - id_card
+  sample_value_regex:
+  - tag: bank_card
+    pattern: ^[1-9]\d{11,18}$
+    threshold: 0.9
+    checksum: luhn
+  semantic_guide: 银行卡号与非金融会员卡号须结合开户语境区分。
+- cat_code: JT-AUTH
+  field_name_keywords:
+  - 登录密码
+  - 口令
+  - password
+  - passwd
+  - pwd
+  - dlmm
+  - kl
+  field_name_regex:
+  - (?i)^(?:\w+_)?(?:pwd|passwd|password|dlmm|kl)$
+  exclude_keywords:
+  - 修改时间
+  - password_time
+  - pwd_expire
+  - password_policy
+  sample_value_regex: []
+  semantic_guide: 仅识别鉴别字段的名称，排除策略与更新时间，禁止保留内容。
+- cat_code: JT-BIO
+  field_name_keywords:
+  - 人脸特征
+  - 指纹
+  - 虹膜
+  - 声纹
+  - fingerprint
+  - face_template
+  - biometric
+  - rl
+  - tz_zw
+  - zhiwen
+  field_name_regex:
+  - (?i)^(?:face_?template|finger_?print|zhiwen|iris_?code)$
+  exclude_keywords:
+  - 指纹算法
+  - file_fingerprint
+  - device_fingerprint
+  sample_value_regex: []
+  semantic_guide: 用于识别自然人，排除设备及文件指纹。
+- cat_code: JT-MED
+  field_name_keywords:
+  - 诊断
+  - 就诊记录
+  - 病历
+  - 医嘱
+  - diagnosis
+  - medical_record
+  - patient_history
+  - blh
+  - jzjl
+  - yizhu
+  field_name_regex:
+  - (?i)^(?:jzjl|blh|diagnosis(?:_?code)?|medical_?record)$
+  exclude_keywords:
+  - 设备诊断
+  - system_diagnosis
+  - health_check
+  sample_value_regex: []
+  semantic_guide: 指向具体患者的医疗信息，排除系统健康检查。
+- cat_code: JT-TRACK
+  field_name_keywords:
+  - 行踪轨迹
+  - 连续定位
+  - 行程轨迹
+  - trajectory
+  - gps_track
+  - location_history
+  - xzgj
+  - dwgj
+  - jdwd
+  field_name_regex:
+  - (?i)^(?:xzgj|dwgj|gps_?track|location_?history)$
+  exclude_keywords:
+  - update_time
+  - create_time
+  - updated_at
+  - 更新时间
+  - 静态坐标
+  sample_value_regex:
+  - tag: geo_pair
+    pattern: ^-?(?:[0-8]?\d(?:\.\d+)?|90(?:\.0+)?),\s*-?(?:(?:1[0-7]\d|\d{1,2})(?:\.\d+)?|180(?:\.0+)?)$
+    threshold: 0.9
+  semantic_guide: 结合时间序列与定位对象判断，排除普通时间戳和固定设施位置。
+- cat_code: JT-USCC
+  field_name_keywords:
+  - 统一社会信用代码
+  - 社会信用代码
+  - uscc
+  - credit_code
+  - unified_social_credit_code
+  - tyshxydm
+  - shxydm
+  field_name_regex:
+  - (?i)^(?:tyshxydm|shxydm|uscc|(?:unified_social_)?credit_?code)$
+  exclude_keywords:
+  - credit_score
+  - 信用评分
+  sample_value_regex:
+  - tag: uscc
+    pattern: ^[0-9A-HJ-NPQRTUWXY]{18}$
+    threshold: 0.9
+    checksum: uscc
+  semantic_guide: 识别组织登记代码，区分个人证件号、信用分和评价等级。
+- cat_code: JT-MAIL
+  field_name_keywords:
+  - 电子邮箱
+  - 邮箱地址
+  - email
+  - email_address
+  - mail_addr
+  - dzyx
+  - yxdz
+  field_name_regex:
+  - (?i)^(?:dzyx|yxdz|e_?mail(?:_?addr(?:ess)?)?)$
+  exclude_keywords:
+  - mail_server
+  - 邮件服务
+  - 邮件模板
+  sample_value_regex:
+  - tag: email
+    pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+    threshold: 0.9
+  semantic_guide: 联系用个人邮箱，排除机构公用邮箱和邮件服务器。
+- cat_code: JT-QUAL
+  field_name_keywords:
+  - 从业资格证
+  - 驾驶资格
+  - driver_license
+  - cyzgz
+  field_name_regex: []
+  exclude_keywords:
+  - 资格标准
+  sample_value_regex: []
+  semantic_guide: 道路运输从业资格类别、证号和有效期。排除资格标准。
+- cat_code: JT-PLATE
+  field_name_keywords:
+  - 车牌号
+  - 号牌号码
+  - plate_no
+  - license_plate
+  - cph
+  - hphm
+  field_name_regex: []
+  exclude_keywords:
+  - 号牌颜色
+  sample_value_regex:
+  - tag: cn_plate
+    pattern: ^[京津沪渝冀豫云辽黑湘皖鲁新苏浙赣鄂桂甘晋蒙陕吉闽贵粤青藏川宁琼][A-Z][0-9A-HJ-NP-Z]{5,6}$
+    threshold: 0.9
+  semantic_guide: 车辆号牌，与时间和位置关联时核查轨迹风险。排除号牌颜色。
+- cat_code: JT-CARGO
+  field_name_keywords:
+  - 危货运输
+  - 危险货物
+  - 运单号
+  - hazardous_cargo
+  - whys
+  field_name_regex: []
+  exclude_keywords:
+  - 一般货物
+  sample_value_regex: []
+  semantic_guide: 危货运输运单及流向，按实际影响评估。排除一般货物。
+- cat_code: JT-ROAD
+  field_name_keywords:
+  - 公路养护
+  - 路网运行
+  - road_status
+  - glyh
+  field_name_regex: []
+  exclude_keywords:
+  - 公众路况
+  sample_value_regex: []
+  semantic_guide: 公路养护和关键设施运行状态记录。排除公众路况。
+- cat_code: JT-PUBLIC
+  field_name_keywords:
+  - 公交线路
+  - 班次公告
+  - timetable
+  - gjxl
+  field_name_regex: []
+  exclude_keywords:
+  - 实时轨迹
+  sample_value_regex: []
+  semantic_guide: 已公开的公共交通线路与班次信息。排除实时轨迹。
+- cat_code: JT-SHIP
+  field_name_keywords:
+  - 水运工程
+  - 港口建设
+  - water_project
+  - sygc
+  field_name_regex: []
+  exclude_keywords:
+  - 公开公告
+  sample_value_regex: []
+  semantic_guide: 水运工程的建设项目及进度。排除公开公告。
+- cat_code: JT-SAFETY
+  field_name_keywords:
+  - 安全生产举报
+  - 举报内容
+  - report_detail
+  - jbnr
+  field_name_regex: []
+  exclude_keywords:
+  - 公开通告
+  sample_value_regex: []
+  semantic_guide: 安全生产举报详情等需限制范围的信息。排除公开通告。
+escalation_and_important_rules:
+  table_aggregation: max_of_fields
+  scale_triggers:
+  - condition: is_pi
+    unit: rows
+    minimum: 1000000
+    description: 估算达百万行的个信表提示核查实际人数、覆盖及影响，行数不代替人数。
+    basis: GB/T 43697-2024 6.5、附录 C.3（项目预警值）
+  - condition: is_pi
+    unit: people
+    minimum: 1000000
+    description: 先核定重要、核心数据。未达重要时，数据集不低于一般3级。
+    basis: JT/T 1522-2024 4.5.3.1 a)
+  derived_rules:
+    masked: 按 JT/T 1522 B.2 评估去标识化、匿名化效果，酌情降级。
+    tagged: 按 JT/T 1522 B.2 个人标签信息酌情降级，复核最低级别。
+    stat: 按 JT/T 1522 B.2 涉及大规模群体特征或行动轨迹的统计应升级，尤其关注未公开统计。
+    fused: 按 JT/T 1522 B.2 原始数据更多或挖掘出更敏感信息时升级，敏感性降低时酌情降级。
+  important_data_clues:
+  - clause: G-a
+    source: appendix_g
+    description: 未公开领土、领水、领空或国家自然资源基础情况，直接影响领土安全和国家统一
+    keywords:
+    - 领土安全
+    - 领陆
+    - 领水
+    - 领空
+    - 自然资源基础
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G a)
+  - clause: G-b
+    source: appendix_g
+    description: 反映战略储备、应急动员能力或关系国防安全的高精度地理数据
+    keywords:
+    - 战略储备
+    - 应急动员
+    - 战略物资
+    - 高精度地理
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G b)
+  - clause: G-c
+    source: appendix_g
+    description: 直接影响市场秩序的关键设施核心业务运行或重要经济领域生产
+    keywords:
+    - 关键行业核心业务
+    - 重要经济领域生产
+    - 市场经济秩序
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G c)
+  - clause: G-d
+    source: appendix_g
+    description: 反映国家语言、历史、风俗、民族文化特质的记录
+    keywords:
+    - 历史文化遗产
+    - 民族文化
+    - 语言文字资源
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G d)
+  - clause: G-e
+    source: appendix_g
+    description: 重点目标、重要场所物理保护情况或未公开重要地理目标的位置
+    keywords:
+    - 重点目标
+    - 重要场所
+    - 重点设施施工图
+    - 物理安防
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G e)
+  - clause: G-f
+    source: appendix_g
+    description: 影响科技实力、国际竞争力的重大成果或受出口管制技术资料
+    keywords:
+    - 重大科技成果
+    - 出口管制
+    - 关键工艺
+    - 集成电路布图
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G f)
+  - clause: G-g
+    source: appendix_g
+    description: 关键信息基础设施总体运行、安全保护、关键资产和供应链情况
+    keywords:
+    - 关键信息基础设施
+    - 关基拓扑
+    - 关基运行
+    - 关基供应链
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G g)
+  - clause: G-h
+    source: appendix_g
+    description: 可能危及重点目标的未公开网络安全风险、敏感采购或客户清单
+    keywords:
+    - 未公开重大漏洞
+    - 敏感客户清单
+    - 敏感采购
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G h)
+  - clause: G-i
+    source: appendix_g
+    description: 自然及生产生活环境基础情况或可能引发环境安全事件的信息
+    keywords:
+    - 环境监测
+    - 土壤监测
+    - 气象观测
+    - 环保监测
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G i)
+  - clause: G-j
+    source: appendix_g
+    description: 水、能源、土地、矿产等资源储备及开发供应情况
+    keywords:
+    - 能源储备
+    - 水文观测
+    - 矿产储备
+    - 耕地质量
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G j)
+  - clause: G-k
+    source: appendix_g
+    description: 涉及核材料、核设施运行或其他核安全风险
+    keywords:
+    - 核设施
+    - 核电站运行
+    - 核安全
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G k)
+  - clause: G-l
+    source: appendix_g
+    description: 涉及海外资源、海上战略通道、公民法人安全或重大国际经贸风险
+    keywords:
+    - 海外能源
+    - 海上战略通道
+    - 海外利益
+    - 特殊物项贸易
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G l)
+  - clause: G-m
+    source: appendix_g
+    description: 涉及太空、深海、极地等战略新疆域的开发、考察与人员安全
+    keywords:
+    - 太空考察
+    - 极地考察
+    - 深海开发
+    - 战略新疆域
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G m)
+  - clause: G-n
+    source: appendix_g
+    description: 涉及族群特征、遗传信息、重大疫情、生物技术与生物多样性安全
+    keywords:
+    - 遗传资源
+    - 族群特征
+    - 重大疫情
+    - 生物多样性
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G n)
+  - clause: G-o
+    source: appendix_g
+    description: 涉及全局或重点领域经济金融运行、产业竞争力、公共安全或群体性影响
+    keywords:
+    - 宏观经济
+    - 金融运行
+    - 重点企业商业秘密
+    - 未公开统计
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G o)
+  - clause: G-p
+    source: appendix_g
+    description: 关系地区群体健康、疾病防控、食品药品安全和健康救援保障
+    keywords:
+    - 群体健康
+    - 批量诊疗
+    - 疾控防疫
+    - 食品溯源
+    - 医疗资源
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G p)
+  - clause: G-q
+    source: appendix_g
+    description: 其他可能影响国家安全各领域的数据，结合附录 E.1 具体分析
+    keywords:
+    - 国家安全
+    - 电磁空间安全
+    - 人工智能安全
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G q)
+  - clause: G-r
+    source: appendix_g
+    description: 其他可能严重危害经济运行、社会秩序或公共利益的数据，对照附录 F
+    keywords:
+    - 经济运行严重危害
+    - 社会秩序严重危害
+    - 公共利益严重危害
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G r)
+  - clause: INFRA
+    source: industry_rule
+    description: 公路水路关键信息基础设施运行中断 4 小时以上等影响需专项核查
+    keywords:
+    - 公路水路关基
+    - 交通关键设施
+    - 运行中断
+    cat_codes:
+    - JT-ROAD
+    level_codes: []
+    basis: JT/T 1522-2024 表 2、4.5.1
+  - clause: CARGO
+    source: industry_rule
+    description: 结合危险货物路线、运力和事故后果判定是否可能严重危害公共健康和安全
+    keywords:
+    - 危货运输
+    - 危险货物运输
+    - 安全生产事故
+    cat_codes:
+    - JT-CARGO
+    level_codes: []
+    basis: JT/T 1522-2024 表 2、4.5.1（场景建议）
+  - clause: TRACK
+    source: industry_rule
+    description: 关联车辆、位置和时间的群体轨迹或未公开统计，核查规模、精度和深度
+    keywords:
+    - 动态轨迹
+    - 车辆轨迹统计
+    cat_codes:
+    - JT-PLATE
+    - JT-TRACK
+    level_codes: []
+    basis: JT/T 1522-2024 表 1、B.2 c)
+protection_controls:
+- level: T1
+  stage: 收集
+  summary: 核验来源、准确性、完整性与合规性，防止篡改。
+  basis: JT/T 1522-2024 5.3.1 a)
+- level: T1
+  stage: 存储
+  summary: 分域存储，明确保存期限、备份和恢复要求，定期核查备份和副本一致性。
+  basis: JT/T 1522-2024 5.3.1 b)
+- level: T1
+  stage: 使用
+  summary: 按声明和授权使用，遵守提供方的使用条件及安全要求。
+  basis: JT/T 1522-2024 5.3.1 c)
+- level: T1
+  stage: 加工
+  summary: 检查加工合规性和关联产生的新敏感数据，保留溯源标识。
+  basis: JT/T 1522-2024 5.3.1 d)
+- level: T1
+  stage: 传输
+  summary: 限制跨域流向，鉴别并定期复核两端身份，梳理接口清单。
+  basis: JT/T 1522-2024 5.3.1 e)
+- level: T1
+  stage: 提供
+  summary: 履行审批，明示级别，约定期限、频次和共享开放条件。
+  basis: JT/T 1522-2024 5.3.1 f)
+- level: T1
+  stage: 公开
+  summary: 履行审批并按最小够用原则脱敏。
+  basis: JT/T 1522-2024 5.3.1 g)
+- level: T1
+  stage: 删除
+  summary: 业务下线、退出、到期等情形经审批删除。
+  basis: JT/T 1522-2024 5.3.1 h)
+- level: T1
+  stage: 通用管理
+  summary: 建立管理、审批和应急制度，按用户或用户组、文件或表控制访问并记录审计。
+  basis: JT/T 1522-2024 5.3.1 i)、5.2
+- level: T1
+  stage: 等保
+  summary: 按系统实际情况定级，本条未另列等保下限。
+  basis: JT/T 1522-2024 5.3.1（项目提示）
+- level: T2
+  stage: 收集
+  summary: 在满足下级要求的基础上，记录收集过程，支持安全域外溯源。
+  basis: JT/T 1522-2024 5.3.2 a)
+- level: T2
+  stage: 存储
+  summary: 在满足下级要求的基础上，控制存储访问，阻止未授权访问。
+  basis: JT/T 1522-2024 5.3.2 b)
+- level: T2
+  stage: 使用
+  summary: 在满足下级要求的基础上，生产数据用于测试时不可逆脱敏。
+  basis: JT/T 1522-2024 5.3.2 c)
+- level: T2
+  stage: 加工
+  summary: 在满足下级要求的基础上，识别异常加工行为并告警。
+  basis: JT/T 1522-2024 5.3.2 d)
+- level: T2
+  stage: 传输
+  summary: 在满足下级要求的基础上，实行接口鉴权、设备接入限制和分区分域加密。
+  basis: JT/T 1522-2024 5.3.2 e)
+- level: T2
+  stage: 提供
+  summary: 在满足下级要求的基础上，监控记录提供过程，保证可追溯。
+  basis: JT/T 1522-2024 5.3.2 f)
+- level: T2
+  stage: 公开
+  summary: 在满足下级要求的基础上，履行严格审批流程。
+  basis: JT/T 1522-2024 5.3.2 g)
+- level: T2
+  stage: 删除
+  summary: 在满足下级要求的基础上，删除后覆写数据并格式化。
+  basis: JT/T 1522-2024 5.3.2 h)
+- level: T2
+  stage: 通用管理
+  summary: 在满足下级要求的基础上，审计所有用户操作及输入输出，采用用户级鉴别，实施口令更新或动态认证。
+  basis: JT/T 1522-2024 5.3.2 i)、5.2
+- level: T2
+  stage: 等保
+  summary: 按系统实际情况定级，本条未另列等保下限。
+  basis: JT/T 1522-2024 5.3.2（项目提示）
+- level: T3
+  stage: 收集
+  summary: 在满足下级要求的基础上，域内溯源，鉴别收集系统，限制接入并对异常收集告警。
+  basis: JT/T 1522-2024 5.3.3 a)
+- level: T3
+  stage: 存储
+  summary: 在满足下级要求的基础上，必要时加密字段，严格管理密钥，多人分权，检验完整性并限制移动存储。
+  basis: JT/T 1522-2024 5.3.3 b)
+- level: T3
+  stage: 使用
+  summary: 在满足下级要求的基础上，监测未授权及参数不合规的访问并告警。
+  basis: JT/T 1522-2024 5.3.3 c)
+- level: T3
+  stage: 加工
+  summary: 在满足下级要求的基础上，限定计算区域，组件间启用认证。
+  basis: JT/T 1522-2024 5.3.3 d)
+- level: T3
+  stage: 传输
+  summary: 在满足下级要求的基础上，采用加密信道或专线，保护机密性和完整性，检测受损后恢复。
+  basis: JT/T 1522-2024 5.3.3 e)
+- level: T3
+  stage: 提供
+  summary: 在满足下级要求的基础上，严格审批，通过统一接口按权限提供，灵活脱敏并监测异常使用。
+  basis: JT/T 1522-2024 5.3.3 f)
+- level: T3
+  stage: 公开
+  summary: 在满足下级要求的基础上，自行组织安全风险评估，结果报主管部门备案。
+  basis: JT/T 1522-2024 5.3.3 g)
+- level: T3
+  stage: 删除
+  summary: 在满足下级要求的基础上，严格审批，删除、覆写、格式化后消磁。
+  basis: JT/T 1522-2024 5.3.3 h)
+- level: T3
+  stage: 通用管理
+  summary: 在满足下级要求的基础上，审计操作与流转日志，控制到表或字段，双因子或数字证书认证，限定运维终端。
+  basis: JT/T 1522-2024 5.3.3 i)、5.2
+- level: T3
+  stage: 等保
+  summary: 依 GB/T 22240 确定存储处理系统等级，不低于第二级。
+  basis: JT/T 1522-2024 5.3.3 j)
+- level: IMP
+  stage: 收集
+  summary: 在满足下级要求的基础上，限制设备扩展接口，物理隔离关键设备，多人分权，对重复收集及超量传输告警。
+  basis: JT/T 1522-2024 5.3.4 a)
+- level: IMP
+  stage: 存储
+  summary: 在满足下级要求的基础上，境内合规加密存储，列级授权，完整性恢复，同城异地备份并演练。
+  basis: JT/T 1522-2024 5.3.4 b)
+- level: IMP
+  stage: 使用
+  summary: 在满足下级要求的基础上，监测异序、异常间隔及长时访问，按操作独立授权并控制导入导出。
+  basis: JT/T 1522-2024 5.3.4 c)
+- level: IMP
+  stage: 加工
+  summary: 在满足下级要求的基础上，对上层应用数据量异常访问告警。
+  basis: JT/T 1522-2024 5.3.4 d)
+- level: IMP
+  stage: 传输
+  summary: 在满足下级要求的基础上，对传输内容加密。
+  basis: JT/T 1522-2024 5.3.4 e)
+- level: IMP
+  stage: 提供
+  summary: 在满足下级要求的基础上，按用户和数据动态脱敏，同步应用使用环节控制。
+  basis: JT/T 1522-2024 5.3.4 f)
+- level: IMP
+  stage: 公开
+  summary: 在满足下级要求的基础上，重要数据不公开。
+  basis: JT/T 1522-2024 5.3.4 g)
+- level: IMP
+  stage: 删除
+  summary: 在满足下级要求的基础上，删除行为报部有关主管部门备案。
+  basis: JT/T 1522-2024 5.3.4 h)
+- level: IMP
+  stage: 通用管理
+  summary: 在满足下级要求的基础上，满足国家和行业其他要求，落实管理、审批及应急制度。
+  basis: JT/T 1522-2024 5.3.4 j)、5.2
+- level: IMP
+  stage: 等保
+  summary: 依 GB/T 22240 确定存储处理系统等级，不低于第三级。
+  basis: JT/T 1522-2024 5.3.4 i)
+- level: CORE
+  stage: 收集
+  summary: 按核心数据专项规定核定。建议至少参照重要数据要求，限制设备扩展接口，物理隔离关键设备，多人分权，对重复收集及超量传输告警。
+  basis: JT/T 1522-2024 5.3.4（项目参照，5.3.5 仅列等保下限）
+- level: CORE
+  stage: 存储
+  summary: 按核心数据专项规定核定。建议至少参照重要数据要求，境内合规加密存储，列级授权，完整性恢复，同城异地备份并演练。
+  basis: JT/T 1522-2024 5.3.4（项目参照，5.3.5 仅列等保下限）
+- level: CORE
+  stage: 使用
+  summary: 按核心数据专项规定核定。建议至少参照重要数据要求，监测异序、异常间隔及长时访问，按操作独立授权并控制导入导出。
+  basis: JT/T 1522-2024 5.3.4（项目参照，5.3.5 仅列等保下限）
+- level: CORE
+  stage: 加工
+  summary: 按核心数据专项规定核定。建议至少参照重要数据要求，对上层应用数据量异常访问告警。
+  basis: JT/T 1522-2024 5.3.4（项目参照，5.3.5 仅列等保下限）
+- level: CORE
+  stage: 传输
+  summary: 按核心数据专项规定核定。建议至少参照重要数据要求，对传输内容加密。
+  basis: JT/T 1522-2024 5.3.4（项目参照，5.3.5 仅列等保下限）
+- level: CORE
+  stage: 提供
+  summary: 按核心数据专项规定核定。建议至少参照重要数据要求，按用户和数据动态脱敏，同步应用使用环节控制。
+  basis: JT/T 1522-2024 5.3.4（项目参照，5.3.5 仅列等保下限）
+- level: CORE
+  stage: 公开
+  summary: 按核心数据专项规定核定。建议至少参照重要数据要求，重要数据不公开。
+  basis: JT/T 1522-2024 5.3.4（项目参照，5.3.5 仅列等保下限）
+- level: CORE
+  stage: 删除
+  summary: 按核心数据专项规定核定。建议至少参照重要数据要求，删除行为报部有关主管部门备案。
+  basis: JT/T 1522-2024 5.3.4（项目参照，5.3.5 仅列等保下限）
+- level: CORE
+  stage: 通用管理
+  summary: 按核心数据专项规定核定。建议至少参照重要数据要求，满足国家和行业其他要求，落实管理、审批及应急制度。
+  basis: JT/T 1522-2024 5.3.4（项目参照，5.3.5 仅列等保下限）
+- level: CORE
+  stage: 等保
+  summary: 依 GB/T 22240 确定存储处理系统等级，不低于第四级。
+  basis: JT/T 1522-2024 5.3.5

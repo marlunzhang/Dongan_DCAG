@@ -1,0 +1,94 @@
+template_id: telecom_18
+name: 电信口径分类分级清单模板
+description: 对齐《电信领域分类分级数据清单.xlsx》18列+危害分级与国标映射，支持三Sheet单向交付渲染
+start_row: 2
+table_columns:
+  - header: 一级分类
+    expr: cat_l1
+  - header: 二级分类
+    expr: cat_l2
+  - header: 三级分类
+    expr: cat_l3
+  - header: 四级分类
+    expr: cat_l4
+  - header: 数据对象名称
+    expr: table_display_name
+  - header: 数据资产描述
+    expr: table_desc
+  - header: 所属业务应用系统
+    expr: system_name
+  - header: 数据存储方式
+    expr: mgmt.storage_mode
+  - header: 数据规模
+    expr: scale_display
+  - header: 数据来源
+    expr: mgmt.data_source_desc
+  - header: 数据质量要求
+    expr: mgmt.quality_req
+  - header: 数据访问权限
+    expr: mgmt.access_policy
+  - header: 数据安全措施
+    expr: mgmt.security_measures_auto
+  - header: 数据备份策略
+    expr: mgmt.backup_policy
+  - header: 数据所有方
+    expr: mgmt.data_owner
+  - header: 数据使用方
+    expr: mgmt.data_user
+  - header: 数据管理方
+    expr: mgmt.data_manager
+  - header: 数据类别
+    expr: cat_code_with_more
+  - header: 影响对象
+    expr: impact_objects
+  - header: 影响程度
+    expr: impact_degree
+  - header: 数据级别
+    expr: effective_industry_level_label
+  - header: 国标映射级别
+    expr: effective_gb_level_label
+field_columns:
+  - header: 一级分类
+    expr: cat_l1
+  - header: 二级分类
+    expr: cat_l2
+  - header: 三级分类
+    expr: cat_l3
+  - header: 四级分类
+    expr: cat_l4
+  - header: 数据对象名称
+    expr: field_display_name
+  - header: 数据资产描述
+    expr: field_desc
+  - header: 所属业务应用系统
+    expr: system_name
+  - header: 数据存储方式
+    expr: mgmt.storage_mode
+  - header: 数据规模
+    expr: scale_display
+  - header: 数据来源
+    expr: mgmt.data_source_desc
+  - header: 数据质量要求
+    expr: mgmt.quality_req
+  - header: 数据访问权限
+    expr: mgmt.access_policy
+  - header: 数据安全措施
+    expr: mgmt.security_measures_auto
+  - header: 数据备份策略
+    expr: mgmt.backup_policy
+  - header: 数据所有方
+    expr: mgmt.data_owner
+  - header: 数据使用方
+    expr: mgmt.data_user
+  - header: 数据管理方
+    expr: mgmt.data_manager
+  - header: 数据类别
+    expr: cat_code
+  - header: 影响对象
+    expr: impact_objects
+  - header: 影响程度
+    expr: impact_degree
+  - header: 数据级别
+    expr: industry_level_label
+  - header: 国标映射级别
+    expr: gb_level_label

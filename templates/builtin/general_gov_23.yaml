@@ -1,0 +1,104 @@
+template_id: general_gov_23
+name: 通用/政务口径分类分级清单模板（江苏交通附录D）
+description: 对齐《江苏省交通运输厅数据分类分级解决方案》附录D 23列+国标映射级别，支持三Sheet单向交付渲染
+start_row: 2
+table_columns:
+  - header: 序号
+    expr: seq
+  - header: 数据名称
+    expr: table_display_name
+  - header: 所属系统
+    expr: system_name
+  - header: 业务领域
+    expr: business_line
+  - header: 描述对象
+    expr: cat_l1
+  - header: 数据类别
+    expr: cat_path
+  - header: 分类编码
+    expr: cat_code_with_more
+  - header: 涉及全部编码
+    expr: involved_cat_codes_str
+  - header: 存储位置
+    expr: storage_location_display
+  - header: 数据规模
+    expr: scale_display
+  - header: 更新频率
+    expr: update_freq
+  - header: 保存期限
+    expr: retention_period
+  - header: 是否含个人信息
+    expr: is_pi_yn
+  - header: 是否含敏感个人信息
+    expr: is_sensitive_pi_yn
+  - header: 是否公共数据
+    expr: is_public_data_yn
+  - header: 分级要素说明
+    expr: grading_factors
+  - header: 危害对象与程度
+    expr: impact_summary
+  - header: 数据级别
+    expr: effective_industry_level_label
+  - header: 国标映射级别
+    expr: effective_gb_level_label
+  - header: 判定依据
+    expr: rationale
+  - header: 共享属性
+    expr: share_attr
+  - header: 责任部门
+    expr: owner_dept
+  - header: 数据安全责任人
+    expr: owner_person
+  - header: 定级日期
+    expr: graded_date
+  - header: 备注
+    expr: remarks
+field_columns:
+  - header: 序号
+    expr: seq
+  - header: 数据名称
+    expr: field_display_name
+  - header: 所属系统
+    expr: system_name
+  - header: 业务领域
+    expr: business_line
+  - header: 描述对象
+    expr: data_subject_or_l1
+  - header: 数据类别
+    expr: cat_path
+  - header: 分类编码
+    expr: cat_code
+  - header: 存储位置
+    expr: field_storage_location
+  - header: 数据规模
+    expr: scale_display
+  - header: 更新频率
+    expr: update_freq
+  - header: 保存期限
+    expr: retention_period
+  - header: 是否含个人信息
+    expr: is_pi_yn
+  - header: 是否含敏感个人信息
+    expr: is_sensitive_pi_yn
+  - header: 是否公共数据
+    expr: is_public_data_yn
+  - header: 分级要素说明
+    expr: grading_factors
+  - header: 危害对象与程度
+    expr: impact_summary
+  - header: 数据级别
+    expr: industry_level_label
+  - header: 国标映射级别
+    expr: gb_level_label
+  - header: 判定依据
+    expr: rationale
+  - header: 共享属性
+    expr: share_attr
+  - header: 责任部门
+    expr: owner_dept
+  - header: 数据安全责任人
+    expr: owner_person
+  - header: 定级日期
+    expr: graded_date
+  - header: 备注
+    expr: remarks

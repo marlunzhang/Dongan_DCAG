@@ -1,0 +1,36 @@
+# Local source material used only while developing the built-in baselines.
+references/*
+!references/README.md
+
+# Python build and test output.
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Keep the local static bundle visible to Git.
+node_modules/
+frontend/.vite/
+
+# Local project data and secrets.
+projects/
+rule_packs/custom/
+drivers/*
+!drivers/README.md
+*.db
+*.db-shm
+*.db-wal
+journal.jsonl
+.env
+.env.*
+!.env.example
+
+# OS/editor files.
+.DS_Store
+.idea/
+.vscode/

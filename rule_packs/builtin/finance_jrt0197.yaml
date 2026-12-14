@@ -1,0 +1,1015 @@
+meta:
+  pack_id: finance_jrt0197
+  name: 金融行业
+  version: '1.0'
+  base_standards:
+  - JR/T 0197-2020
+  - GB/T 43697-2024
+  - TC260-PG-20212A
+  encoding_pattern: JR-{SEQ}
+  notes: 第 5 级映射重要数据，是否属于核心数据须人工核定。个人金融信息需同时校核适用的个人金融信息保护要求。 分类代码、识别词库、预警值和默认级别供人工校核。
+  source_packs: []
+taxonomy:
+- code: JR-ID
+  l1: 客户
+  l2: 个人
+  l3: 证件号码
+  description: 身份证号码、护照号码等自然人身份标识
+  default_industry_level: F4
+  default_flags:
+    is_pi: true
+    is_sensitive_pi: true
+    is_public_data: false
+  basis: JR/T 0197-2020 附录 A、GB/T 43697-2024 附录 B（项目识别建议）
+- code: JR-PHONE
+  l1: 客户
+  l2: 个人
+  l3: 联系电话
+  description: 自然人的移动电话及联系号码
+  default_industry_level: F3
+  default_flags:
+    is_pi: true
+    is_sensitive_pi: false
+    is_public_data: false
+  basis: JR/T 0197-2020 附录 A、GB/T 43697-2024 附录 B（项目识别建议）
+- code: JR-NAME
+  l1: 客户
+  l2: 个人
+  l3: 个人姓名
+  description: 服务对象、经办人或联系人的真实姓名
+  default_industry_level: F3
+  default_flags:
+    is_pi: true
+    is_sensitive_pi: false
+    is_public_data: false
+  basis: JR/T 0197-2020 附录 A、GB/T 43697-2024 附录 B（项目识别建议）
+- code: JR-ADDR
+  l1: 客户
+  l2: 个人
+  l3: 居住地址
+  description: 住址、收件地址等个人联系地址
+  default_industry_level: F3
+  default_flags:
+    is_pi: true
+    is_sensitive_pi: false
+    is_public_data: false
+  basis: JR/T 0197-2020 附录 A、GB/T 43697-2024 附录 B（项目识别建议）
+- code: JR-CARD
+  l1: 客户
+  l2: 个人
+  l3: 金融账户
+  description: 银行卡号、结算账户等个人金融账户标识
+  default_industry_level: F4
+  default_flags:
+    is_pi: true
+    is_sensitive_pi: true
+    is_public_data: false
+  basis: JR/T 0197-2020 附录 A、GB/T 43697-2024 附录 B（项目识别建议）
+- code: JR-AUTH
+  l1: 客户
+  l2: 个人
+  l3: 身份鉴别
+  description: 个人账户登录密码、口令及关联鉴别信息
+  default_industry_level: F4
+  default_flags:
+    is_pi: true
+    is_sensitive_pi: true
+    is_public_data: false
+  basis: JR/T 0197-2020 附录 A、GB/T 43697-2024 附录 B（项目识别建议）
+- code: JR-BIO
+  l1: 客户
+  l2: 个人
+  l3: 生物识别
+  description: 可识别自然人的面部、指纹、虹膜和声纹特征
+  default_industry_level: F4
+  default_flags:
+    is_pi: true
+    is_sensitive_pi: true
+    is_public_data: false
+  basis: JR/T 0197-2020 附录 A、GB/T 43697-2024 附录 B（项目识别建议）
+- code: JR-MED
+  l1: 客户
+  l2: 个人
+  l3: 医疗健康
+  description: 就诊、诊断、病历和疾病史等个人医疗记录
+  default_industry_level: F4
+  default_flags:
+    is_pi: true
+    is_sensitive_pi: true
+    is_public_data: false
+  basis: JR/T 0197-2020 附录 A、GB/T 43697-2024 附录 B（项目识别建议）
+- code: JR-TRACK
+  l1: 客户
+  l2: 个人
+  l3: 行踪轨迹
+  description: 个人连续位置、出行轨迹和特定时点定位记录
+  default_industry_level: F4
+  default_flags:
+    is_pi: true
+    is_sensitive_pi: true
+    is_public_data: false
+  basis: JR/T 0197-2020 附录 A、GB/T 43697-2024 附录 B（项目识别建议）
+- code: JR-USCC
+  l1: 客户
+  l2: 单位
+  l3: 统一社会信用代码
+  description: 法人或其他组织的统一社会信用标识
+  default_industry_level: F1
+  default_flags:
+    is_pi: false
+    is_sensitive_pi: false
+    is_public_data: false
+  basis: JR/T 0197-2020 附录 A、GB/T 43697-2024 附录 A（项目识别建议）
+- code: JR-MAIL
+  l1: 客户
+  l2: 个人
+  l3: 电子邮箱
+  description: 自然人日常联系使用的电子邮箱
+  default_industry_level: F3
+  default_flags:
+    is_pi: true
+    is_sensitive_pi: false
+    is_public_data: false
+  basis: JR/T 0197-2020 附录 A、GB/T 43697-2024 附录 B（项目识别建议）
+- code: JR-CREDIT
+  l1: 客户
+  l2: 个人
+  l3: 个人信贷
+  description: 账户主体的借款、还款、欠款等历史记录
+  default_industry_level: F3
+  default_flags:
+    is_pi: true
+    is_sensitive_pi: false
+    is_public_data: false
+  basis: JR/T 0197-2020 附录 A
+- code: JR-ACC
+  l1: 客户
+  l2: 单位
+  l3: 股东信息
+  description: 控股股东、注册资本及实收资本
+  default_industry_level: F2
+  default_flags:
+    is_pi: false
+    is_sensitive_pi: false
+    is_public_data: false
+  basis: JR/T 0197-2020 附录 A
+- code: JR-TX
+  l1: 业务
+  l2: 交易
+  l3: 交易金额
+  description: 实际交易的币种与金额信息
+  default_industry_level: F3
+  default_flags:
+    is_pi: false
+    is_sensitive_pi: false
+    is_public_data: false
+  basis: JR/T 0197-2020 附录 A
+- code: JR-LOAN
+  l1: 业务
+  l2: 贷款
+  l3: 授信信息
+  description: 授信业务的币种、类型及期限属性
+  default_industry_level: F2
+  default_flags:
+    is_pi: false
+    is_sensitive_pi: false
+    is_public_data: false
+  basis: JR/T 0197-2020 附录 A
+- code: JR-MACRO
+  l1: 经营管理
+  l2: 统计分析
+  l3: 宏观特征
+  description: 多省份消费者真实交易汇聚形成的宏观特征
+  default_industry_level: F5
+  default_flags:
+    is_pi: false
+    is_sensitive_pi: false
+    is_public_data: false
+  basis: JR/T 0197-2020 附录 C
+- code: JR-REG
+  l1: 监管
+  l2: 监管活动
+  l3: 决策执法
+  description: 未公开受控的非涉密监管决策和执法信息
+  default_industry_level: F5
+  default_flags:
+    is_pi: false
+    is_sensitive_pi: false
+    is_public_data: false
+  basis: JR/T 0197-2020 附录 C
+grading_framework:
+  industry_levels:
+  - code: F1
+    rank: 1
+    name: 1级
+    impact: 公开使用，无损害或对个人、企业影响微弱
+    access: 可公开或公众可获得
+  - code: F2
+    rank: 2
+    name: 2级
+    impact: 个人隐私或企业权益受轻微损害
+    access: 内部管理，限制对象
+  - code: F3
+    rank: 3
+    name: 3级
+    impact: 个人隐私、企业权益受一般损害或公众权益受轻微损害
+    access: 关键或重要业务必需人员
+  - code: F4
+    rank: 4
+    name: 4级
+    impact: 个人隐私、企业权益受严重损害或公众权益受一般损害
+    access: 重要业务特定人员必需可知
+  - code: F5
+    rank: 5
+    name: 5级
+    impact: 影响国家安全或公众权益受严重损害
+    access: 重要核心节点关键业务，仅限必须知悉人员
+  gb_mapping:
+    F1:
+      gb_level: general
+      gb_sub_level: 1
+      review_options: []
+      basis: JR/T 0197-2020 表 2、第 6 章、TC260-PG-20212A 表 C.4（核心待核为项目约定）
+    F2:
+      gb_level: general
+      gb_sub_level: 2
+      review_options: []
+      basis: JR/T 0197-2020 表 2、第 6 章、TC260-PG-20212A 表 C.4（核心待核为项目约定）
+    F3:
+      gb_level: general
+      gb_sub_level: 3
+      review_options: []
+      basis: JR/T 0197-2020 表 2、第 6 章、TC260-PG-20212A 表 C.4（核心待核为项目约定）
+    F4:
+      gb_level: general
+      gb_sub_level: 4
+      review_options: []
+      basis: JR/T 0197-2020 表 2、第 6 章、TC260-PG-20212A 表 C.4（核心待核为项目约定）
+    F5:
+      gb_level: important
+      review_options:
+      - important
+      - core
+      basis: JR/T 0197-2020 表 2、第 6 章、TC260-PG-20212A 表 C.4（核心待核为项目约定）
+  floor_rules:
+  - condition: is_pi
+    min_level: F2
+    basis: GB/T 43697-2024 H.4（结合主标准的项目建议）
+  - condition: is_sensitive_pi
+    min_level: F4
+    basis: GB/T 43697-2024 H.4（结合主标准的项目建议）
+  - condition: no_share
+    min_level: F4
+    basis: GB/T 43697-2024 H.4（结合主标准的项目建议）
+  - condition: no_open
+    min_level: F4
+    basis: GB/T 43697-2024 H.4（结合主标准的项目建议）
+  - condition: restricted_share
+    min_level: F2
+    basis: GB/T 43697-2024 H.4（结合主标准的项目建议）
+  - condition: restricted_open
+    min_level: F2
+    basis: GB/T 43697-2024 H.4（结合主标准的项目建议）
+  general_templates: []
+  public_attributes: []
+detection_clues:
+- cat_code: JR-ID
+  field_name_keywords:
+  - 身份证
+  - 身份证号
+  - 证件号码
+  - id_card
+  - idcard
+  - id_number
+  - identity_no
+  - sfzh
+  - sfzhm
+  - zjhm
+  field_name_regex:
+  - (?i)^(?:sfzhm?|zjhm|id_?card(?:_?no)?|identity_no)$
+  exclude_keywords:
+  - 证件类型
+  - type
+  - id_type
+  sample_value_regex:
+  - tag: cn_id_card
+    pattern: ^[1-9]\d{5}(?:18|19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])\d{3}[\dXx]$
+    threshold: 0.95
+    checksum: cn_id_card
+  semantic_guide: 有证件号码含义时识别，单独的证件类型不匹配。
+- cat_code: JR-PHONE
+  field_name_keywords:
+  - 手机号码
+  - 手机号
+  - 联系电话
+  - mobile
+  - mobile_phone
+  - cell_phone
+  - phone_no
+  - sjh
+  - sjhm
+  - lxdh
+  field_name_regex:
+  - (?i)^(?:\w+_)?(?:sjhm?|lxdh|mobile(?:_?phone)?|phone(?:_?no)?)$
+  exclude_keywords:
+  - 座机区号
+  - 区号
+  - 校验状态
+  - phone_status
+  sample_value_regex:
+  - tag: cn_phone
+    pattern: ^(?:\+?86[- ]?)?1[3-9]\d{9}$
+    threshold: 0.9
+  semantic_guide: 关注个人联系方式，设备序列号或区号不匹配。
+- cat_code: JR-NAME
+  field_name_keywords:
+  - 姓名
+  - 客户姓名
+  - 姓名全称
+  - real_name
+  - full_name
+  - person_name
+  - khxm
+  - xm
+  field_name_regex:
+  - (?i)^(?:xm|khxm|real_?name|full_?name|person_?name)$
+  exclude_keywords:
+  - 系统名称
+  - 企业名称
+  - user_name
+  - table_name
+  - company_name
+  sample_value_regex: []
+  semantic_guide: 仅匹配自然人姓名，排除账户别名和组织名。
+- cat_code: JR-ADDR
+  field_name_keywords:
+  - 住址
+  - 家庭地址
+  - 居住地址
+  - 通讯地址
+  - home_address
+  - residence_address
+  - jtdz
+  - txdz
+  - zzdz
+  field_name_regex:
+  - (?i)^(?:jtdz|txdz|zzdz|home_?addr(?:ess)?)$
+  exclude_keywords:
+  - ip地址
+  - ip_address
+  - mac_address
+  - url
+  - 办公地址
+  sample_value_regex: []
+  semantic_guide: 识别自然人地址，排除网络地址和公共办公地点。
+- cat_code: JR-CARD
+  field_name_keywords:
+  - 银行卡号
+  - 银行账号
+  - bank_card
+  - card_no
+  - bank_account
+  - yhkh
+  - yhzh
+  field_name_regex:
+  - (?i)^(?:yhkh|yhzh|bank_?(?:card|account)(?:_?no)?)$
+  exclude_keywords:
+  - 卡种
+  - 身份证
+  - card_type
+  - id_card
+  sample_value_regex:
+  - tag: bank_card
+    pattern: ^[1-9]\d{11,18}$
+    threshold: 0.9
+    checksum: luhn
+  semantic_guide: 银行卡号与非金融会员卡号须结合开户语境区分。
+- cat_code: JR-AUTH
+  field_name_keywords:
+  - 登录密码
+  - 口令
+  - password
+  - passwd
+  - pwd
+  - dlmm
+  - kl
+  field_name_regex:
+  - (?i)^(?:\w+_)?(?:pwd|passwd|password|dlmm|kl)$
+  exclude_keywords:
+  - 修改时间
+  - password_time
+  - pwd_expire
+  - password_policy
+  sample_value_regex: []
+  semantic_guide: 仅识别鉴别字段的名称，排除策略与更新时间，禁止保留内容。
+- cat_code: JR-BIO
+  field_name_keywords:
+  - 人脸特征
+  - 指纹
+  - 虹膜
+  - 声纹
+  - fingerprint
+  - face_template
+  - biometric
+  - rl
+  - tz_zw
+  - zhiwen
+  field_name_regex:
+  - (?i)^(?:face_?template|finger_?print|zhiwen|iris_?code)$
+  exclude_keywords:
+  - 指纹算法
+  - file_fingerprint
+  - device_fingerprint
+  sample_value_regex: []
+  semantic_guide: 用于识别自然人，排除设备及文件指纹。
+- cat_code: JR-MED
+  field_name_keywords:
+  - 诊断
+  - 就诊记录
+  - 病历
+  - 医嘱
+  - diagnosis
+  - medical_record
+  - patient_history
+  - blh
+  - jzjl
+  - yizhu
+  field_name_regex:
+  - (?i)^(?:jzjl|blh|diagnosis(?:_?code)?|medical_?record)$
+  exclude_keywords:
+  - 设备诊断
+  - system_diagnosis
+  - health_check
+  sample_value_regex: []
+  semantic_guide: 指向具体患者的医疗信息，排除系统健康检查。
+- cat_code: JR-TRACK
+  field_name_keywords:
+  - 行踪轨迹
+  - 连续定位
+  - 行程轨迹
+  - trajectory
+  - gps_track
+  - location_history
+  - xzgj
+  - dwgj
+  - jdwd
+  field_name_regex:
+  - (?i)^(?:xzgj|dwgj|gps_?track|location_?history)$
+  exclude_keywords:
+  - update_time
+  - create_time
+  - updated_at
+  - 更新时间
+  - 静态坐标
+  sample_value_regex:
+  - tag: geo_pair
+    pattern: ^-?(?:[0-8]?\d(?:\.\d+)?|90(?:\.0+)?),\s*-?(?:(?:1[0-7]\d|\d{1,2})(?:\.\d+)?|180(?:\.0+)?)$
+    threshold: 0.9
+  semantic_guide: 结合时间序列与定位对象判断，排除普通时间戳和固定设施位置。
+- cat_code: JR-USCC
+  field_name_keywords:
+  - 统一社会信用代码
+  - 社会信用代码
+  - uscc
+  - credit_code
+  - unified_social_credit_code
+  - tyshxydm
+  - shxydm
+  field_name_regex:
+  - (?i)^(?:tyshxydm|shxydm|uscc|(?:unified_social_)?credit_?code)$
+  exclude_keywords:
+  - credit_score
+  - 信用评分
+  sample_value_regex:
+  - tag: uscc
+    pattern: ^[0-9A-HJ-NPQRTUWXY]{18}$
+    threshold: 0.9
+    checksum: uscc
+  semantic_guide: 识别组织登记代码，区分个人证件号、信用分和评价等级。
+- cat_code: JR-MAIL
+  field_name_keywords:
+  - 电子邮箱
+  - 邮箱地址
+  - email
+  - email_address
+  - mail_addr
+  - dzyx
+  - yxdz
+  field_name_regex:
+  - (?i)^(?:dzyx|yxdz|e_?mail(?:_?addr(?:ess)?)?)$
+  exclude_keywords:
+  - mail_server
+  - 邮件服务
+  - 邮件模板
+  sample_value_regex:
+  - tag: email
+    pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+    threshold: 0.9
+  semantic_guide: 联系用个人邮箱，排除机构公用邮箱和邮件服务器。
+- cat_code: JR-CREDIT
+  field_name_keywords:
+  - 信贷历史
+  - 还款记录
+  - credit_history
+  - hkjl
+  field_name_regex: []
+  exclude_keywords:
+  - 产品利率
+  sample_value_regex: []
+  semantic_guide: 账户主体的借款、还款、欠款等历史记录。排除产品利率。
+- cat_code: JR-ACC
+  field_name_keywords:
+  - 控股股东
+  - 实收资本
+  - shareholder
+  - kggd
+  field_name_regex: []
+  exclude_keywords:
+  - 工商公示
+  sample_value_regex: []
+  semantic_guide: 控股股东、注册资本及实收资本。排除工商公示。
+- cat_code: JR-TX
+  field_name_keywords:
+  - 交易金额
+  - 交易币种
+  - transaction_amount
+  - txn_amt
+  - jyje
+  field_name_regex: []
+  exclude_keywords:
+  - 交易类型
+  sample_value_regex: []
+  semantic_guide: 实际交易的币种与金额信息。排除交易类型。
+- cat_code: JR-LOAN
+  field_name_keywords:
+  - 授信种类
+  - 授信期限
+  - credit_term
+  - sxqx
+  field_name_regex: []
+  exclude_keywords:
+  - 授信审批意见
+  sample_value_regex: []
+  semantic_guide: 授信业务的币种、类型及期限属性。排除授信审批意见。
+- cat_code: JR-MACRO
+  field_name_keywords:
+  - 跨省交易汇聚
+  - 宏观特征
+  - macro_finance
+  - hgtz
+  field_name_regex: []
+  exclude_keywords:
+  - 单笔流水
+  sample_value_regex: []
+  semantic_guide: 多省份消费者真实交易汇聚形成的宏观特征。排除单笔流水。
+- cat_code: JR-REG
+  field_name_keywords:
+  - 监管决策
+  - 执法受控
+  - regulatory_decision
+  - jgjc
+  field_name_regex: []
+  exclude_keywords:
+  - 公开通告
+  sample_value_regex: []
+  semantic_guide: 未公开受控的非涉密监管决策和执法信息。排除公开通告。
+escalation_and_important_rules:
+  table_aggregation: max_of_fields
+  scale_triggers:
+  - condition: is_pi
+    unit: rows
+    minimum: 1000000
+    description: 估算达百万行的个信表提示核查实际人数、覆盖及影响，行数不代替人数。
+    basis: GB/T 43697-2024 6.5、附录 C.3（项目预警值）
+  derived_rules:
+    masked: 核验去标识化效果、可逆性和重识别风险后酌情降级，不自动下调。
+    tagged: 根据标签的推断能力、敏感性及影响重新评估，可升可降。
+    stat: 群体特征、宏观运行等未公开统计可能升级，低敏汇总结果可酌情降级。
+    fused: 规模、维度或挖掘深度增加时考虑升级，标识程度降低时复核能否降级。
+  important_data_clues:
+  - clause: G-a
+    source: appendix_g
+    description: 未公开领土、领水、领空或国家自然资源基础情况，直接影响领土安全和国家统一
+    keywords:
+    - 领土安全
+    - 领陆
+    - 领水
+    - 领空
+    - 自然资源基础
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G a)
+  - clause: G-b
+    source: appendix_g
+    description: 反映战略储备、应急动员能力或关系国防安全的高精度地理数据
+    keywords:
+    - 战略储备
+    - 应急动员
+    - 战略物资
+    - 高精度地理
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G b)
+  - clause: G-c
+    source: appendix_g
+    description: 直接影响市场秩序的关键设施核心业务运行或重要经济领域生产
+    keywords:
+    - 关键行业核心业务
+    - 重要经济领域生产
+    - 市场经济秩序
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G c)
+  - clause: G-d
+    source: appendix_g
+    description: 反映国家语言、历史、风俗、民族文化特质的记录
+    keywords:
+    - 历史文化遗产
+    - 民族文化
+    - 语言文字资源
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G d)
+  - clause: G-e
+    source: appendix_g
+    description: 重点目标、重要场所物理保护情况或未公开重要地理目标的位置
+    keywords:
+    - 重点目标
+    - 重要场所
+    - 重点设施施工图
+    - 物理安防
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G e)
+  - clause: G-f
+    source: appendix_g
+    description: 影响科技实力、国际竞争力的重大成果或受出口管制技术资料
+    keywords:
+    - 重大科技成果
+    - 出口管制
+    - 关键工艺
+    - 集成电路布图
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G f)
+  - clause: G-g
+    source: appendix_g
+    description: 关键信息基础设施总体运行、安全保护、关键资产和供应链情况
+    keywords:
+    - 关键信息基础设施
+    - 关基拓扑
+    - 关基运行
+    - 关基供应链
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G g)
+  - clause: G-h
+    source: appendix_g
+    description: 可能危及重点目标的未公开网络安全风险、敏感采购或客户清单
+    keywords:
+    - 未公开重大漏洞
+    - 敏感客户清单
+    - 敏感采购
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G h)
+  - clause: G-i
+    source: appendix_g
+    description: 自然及生产生活环境基础情况或可能引发环境安全事件的信息
+    keywords:
+    - 环境监测
+    - 土壤监测
+    - 气象观测
+    - 环保监测
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G i)
+  - clause: G-j
+    source: appendix_g
+    description: 水、能源、土地、矿产等资源储备及开发供应情况
+    keywords:
+    - 能源储备
+    - 水文观测
+    - 矿产储备
+    - 耕地质量
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G j)
+  - clause: G-k
+    source: appendix_g
+    description: 涉及核材料、核设施运行或其他核安全风险
+    keywords:
+    - 核设施
+    - 核电站运行
+    - 核安全
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G k)
+  - clause: G-l
+    source: appendix_g
+    description: 涉及海外资源、海上战略通道、公民法人安全或重大国际经贸风险
+    keywords:
+    - 海外能源
+    - 海上战略通道
+    - 海外利益
+    - 特殊物项贸易
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G l)
+  - clause: G-m
+    source: appendix_g
+    description: 涉及太空、深海、极地等战略新疆域的开发、考察与人员安全
+    keywords:
+    - 太空考察
+    - 极地考察
+    - 深海开发
+    - 战略新疆域
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G m)
+  - clause: G-n
+    source: appendix_g
+    description: 涉及族群特征、遗传信息、重大疫情、生物技术与生物多样性安全
+    keywords:
+    - 遗传资源
+    - 族群特征
+    - 重大疫情
+    - 生物多样性
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G n)
+  - clause: G-o
+    source: appendix_g
+    description: 涉及全局或重点领域经济金融运行、产业竞争力、公共安全或群体性影响
+    keywords:
+    - 宏观经济
+    - 金融运行
+    - 重点企业商业秘密
+    - 未公开统计
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G o)
+  - clause: G-p
+    source: appendix_g
+    description: 关系地区群体健康、疾病防控、食品药品安全和健康救援保障
+    keywords:
+    - 群体健康
+    - 批量诊疗
+    - 疾控防疫
+    - 食品溯源
+    - 医疗资源
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G p)
+  - clause: G-q
+    source: appendix_g
+    description: 其他可能影响国家安全各领域的数据，结合附录 E.1 具体分析
+    keywords:
+    - 国家安全
+    - 电磁空间安全
+    - 人工智能安全
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G q)
+  - clause: G-r
+    source: appendix_g
+    description: 其他可能严重危害经济运行、社会秩序或公共利益的数据，对照附录 F
+    keywords:
+    - 经济运行严重危害
+    - 社会秩序严重危害
+    - 公共利益严重危害
+    cat_codes: []
+    level_codes: []
+    basis: GB/T 43697-2024 6.5 b)、附录 G r)
+  - clause: MACRO
+    source: industry_rule
+    description: 长期稳定的宏观经济特征或多省份真实金融交易汇聚产生的衍生特征
+    keywords:
+    - 宏观特征
+    - 跨省交易汇聚
+    - 金融运行
+    cat_codes:
+    - JR-MACRO
+    level_codes: []
+    basis: JR/T 0197-2020 第 6 章、附录 C
+  - clause: REG
+    source: industry_rule
+    description: 监管决策执法产生的非涉密、未公开受控数据及关基安全缺陷信息
+    keywords:
+    - 监管执法
+    - 监管决策
+    - 关基安全缺陷
+    cat_codes:
+    - JR-REG
+    level_codes: []
+    basis: JR/T 0197-2020 附录 C
+  - clause: FIVE
+    source: industry_rule
+    description: 第 5 级先视作重要数据候选，是否达到核心数据条件须人工核定
+    keywords:
+    - 关键金融交易节点
+    cat_codes: []
+    level_codes:
+    - F5
+    basis: JR/T 0197-2020 第 6 章、GB/T 43697-2024 6.5
+protection_controls:
+- level: F1
+  stage: 收集
+  summary: 建议核实公开来源与许可。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F1
+  stage: 存储
+  summary: 建议核对版本并备份。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F1
+  stage: 使用
+  summary: 建议按许可使用。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F1
+  stage: 加工
+  summary: 建议检查关联风险。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F1
+  stage: 传输
+  summary: 建议校验完整性。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F1
+  stage: 提供
+  summary: 建议注明来源与范围。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F1
+  stage: 公开
+  summary: 建议核准内容后公开。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F1
+  stage: 删除
+  summary: 建议到期清理副本。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F1
+  stage: 通用管理
+  summary: 建议维护责任人和发布记录。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F1
+  stage: 等保
+  summary: 建议按承载系统独立定级，核对适用的行业下限，不以数据级别直接换算。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F2
+  stage: 收集
+  summary: 建议明确收集目的和告知范围。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F2
+  stage: 存储
+  summary: 建议内部访问控制和定期备份。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F2
+  stage: 使用
+  summary: 建议按岗位授权。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F2
+  stage: 加工
+  summary: 建议测试时去标识化。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F2
+  stage: 传输
+  summary: 建议使用受控通道。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F2
+  stage: 提供
+  summary: 建议取得必要授权并登记。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F2
+  stage: 公开
+  summary: 建议公开前复核授权与脱敏。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F2
+  stage: 删除
+  summary: 建议到期删除并记录。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F2
+  stage: 通用管理
+  summary: 建议定期检查账号权限与日志。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F2
+  stage: 等保
+  summary: 建议按承载系统独立定级，核对适用的行业下限，不以数据级别直接换算。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F3
+  stage: 收集
+  summary: 建议审批收集范围，记录来源。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F3
+  stage: 存储
+  summary: 建议分区存放并核查备份。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F3
+  stage: 使用
+  summary: 建议按必要范围授权并审计。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F3
+  stage: 加工
+  summary: 建议隔离处理环境，复核衍生影响。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F3
+  stage: 传输
+  summary: 建议加密传输并核验接收方。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F3
+  stage: 提供
+  summary: 建议评估用途，限定期限并留痕。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F3
+  stage: 公开
+  summary: 建议经评估脱敏和审批后再决定。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F3
+  stage: 删除
+  summary: 建议审批清理并验证副本。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F3
+  stage: 通用管理
+  summary: 建议核查关键操作日志及异常访问。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F3
+  stage: 等保
+  summary: 建议按承载系统独立定级，核对适用的行业下限，不以数据级别直接换算。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F4
+  stage: 收集
+  summary: 建议严格审核必要性并跟踪流程。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F4
+  stage: 存储
+  summary: 建议加密存储，隔离备份和密钥。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F4
+  stage: 使用
+  summary: 建议按名单授权，复核高风险操作。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F4
+  stage: 加工
+  summary: 建议受控处理，评估关联和推断风险。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F4
+  stage: 传输
+  summary: 建议身份鉴别和加密传输。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F4
+  stage: 提供
+  summary: 建议严格审批，限制再提供并审计。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F4
+  stage: 公开
+  summary: 建议原则上不公开，依法评估审批。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F4
+  stage: 删除
+  summary: 建议按审批清单不可逆清除并复验。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F4
+  stage: 通用管理
+  summary: 建议复核授权名单、异常告警和应急预案。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F4
+  stage: 等保
+  summary: 建议按承载系统独立定级，核对适用的行业下限，不以数据级别直接换算。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F5
+  stage: 收集
+  summary: 建议专项审核依据、范围及规模。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F5
+  stage: 存储
+  summary: 建议隔离加密，实施容灾与恢复演练。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F5
+  stage: 使用
+  summary: 建议分权授权并全程审计。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F5
+  stage: 加工
+  summary: 建议限制加工环境并复核汇聚影响。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F5
+  stage: 传输
+  summary: 建议限定接收方和通道，采用加密与完整性保护。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F5
+  stage: 提供
+  summary: 建议核验适用法规和审批要求，记录流向。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F5
+  stage: 公开
+  summary: 建议默认不公开，按主管部门要求处理。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F5
+  stage: 删除
+  summary: 建议履行专项审批、销毁验证与记录。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F5
+  stage: 通用管理
+  summary: 建议建立专项管理台账，复核目录、风险和应急安排。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）
+- level: F5
+  stage: 等保
+  summary: 建议按承载系统独立定级，核对适用的行业下限，不以数据级别直接换算。
+  basis: JR/T 0197-2020 表 2、5.4.2（分级依据，具体措施为项目建议）

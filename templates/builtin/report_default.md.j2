@@ -1,0 +1,128 @@
+# {{ report_title }}
+
+- **项目名称**：{{ project.name }}（{{ project.project_id }}）
+- **客户单位**：{{ project.customer_name or "[待人工补充：客户单位全称]" }}
+- **统计范围**：{{ scope_label }}
+- **依据规则包**：{{ rule_pack.meta.name }}（v{{ rule_pack.meta.version }}；依据标准：{{ rule_pack.meta.base_standards | join("、") }}）
+- **报告日期**：{{ generated_date }}
+- **状态说明**：本报告初稿由数据分类分级现场交付工作台自动生成，统计数据与随附清单、目录全口径一致；标注 `[待人工补充：...]` 段落须由咨询/测评工程师结合现场访谈补齐并经业务与数据安全责任部门审核定稿。
+
+---
+
+## 1. 项目概况与工作范围
+
+本次数据分类分级工作依据 {{ rule_pack.meta.base_standards | join("、") }} 等国家及行业标准开展，覆盖 **{{ stats.system_count }}** 个业务系统，共梳理纳入有效评估的数据表/视图 **{{ stats.active_rel_tables }}** 张、非结构化文件与接口资产 **{{ stats.active_fieldless }}** 项、有效字段 **{{ stats.active_fields }}** 个（另软排除旧字典失效或超出范围的表 {{ stats.excluded_tables }} 张、字段 {{ stats.excluded_fields }} 个，不计入正式资产基数）。
+
+[待人工补充：项目背景、立项依据、数据分类分级组织架构（工作组/专家组/责任部门）及总体实施周期说明]
+
+## 2. 系统及业务现状
+
+本次梳理涉及的业务系统基础台账如下（共 {{ systems | length }} 个系统）：
+
+| 序号 | 系统名称 | 业务条线 | 等保定级 | 部署方式 | 责任部门 | 责任人 | 有效表/资产 | 有效字段 |
+|---|---|---|---|---|---|---|---|---|
+{% for s in systems %}| {{ loop.index }} | {{ s.name }} | {{ s.business_line or "-" }} | {{ s.mlps_level or "-" }} | {{ s.deploy_mode or "-" }} | {{ s.owner_dept or "-" }} | {{ s.owner_person or "-" }} | {{ s.active_tables }} | {{ s.active_fields }} |
+{% endfor %}
+
+[待人工补充：结合现场访谈补充各系统核心业务流程、上下游数据流向、对外共享交换链路与关键接口业务场景描述]
+
+## 3. 数据资产梳理结果
+
+- **结构化库表资产**：有效关系表/视图 **{{ stats.active_rel_tables }}** 张，包含有效字段 **{{ stats.active_fields }}** 个（其中已完成分类编码 {{ stats.classified_fields }} 个，占比 {{ stats.classified_pct }}%）。
+- **非结构化与接口纳管资产**：文件目录 **{{ stats.kind_counts.file }}** 项、数据接口 **{{ stats.kind_counts.api }}** 项、衍生数据集 **{{ stats.kind_counts.derived }}** 项。
+- **采集来源分布**：{% for k, v in stats.source_type_counts.items() %}{{ k }}（{{ v }}次）{% if not loop.last %}、{% endif %}{% endfor %}{% if not stats.source_type_counts %}暂无数据源记录{% endif %}。
+
+## 4. 数据分类结果
+
+依据规则包 `{{ rule_pack.meta.pack_id }}` 分类树，有效字段按一级分类分布及专项标识统计如下：
+
+| 一级分类 | 有效字段数 | 占比 | 含个人信息字段 | 含敏感个人信息字段 | 含公共数据字段 |
+|---|---|---|---|---|---|
+{% for row in category_dist %}| {{ row.l1 }} | {{ row.count }} | {{ row.pct }}% | {{ row.pi_count }} | {{ row.sensitive_pi_count }} | {{ row.public_count }} |
+{% endfor %}
+
+- **个人信息识别汇总**：共识别个人信息字段 **{{ stats.pi_fields }}** 个（占有效字段 {{ stats.pi_pct }}%），其中敏感个人信息字段 **{{ stats.sensitive_pi_fields }}** 个。
+- **公共数据识别汇总**：共识别公共数据字段 **{{ stats.public_fields }}** 个。
+
+## 5. 数据分级结果
+
+依据规则包分级框架、最低级别底线红线与表级“就高从严”汇总规则，分级结果分布如下：
+
+### 5.1 国标三级映射分布
+
+| 国标级别 | 表/数据集数量 | 字段数量 | 说明 |
+|---|---|---|---|
+{% for row in gb_dist %}| {{ row.label }} | {{ row.table_count }} | {{ row.field_count }} | {{ row.note }} |
+{% endfor %}
+
+### 5.2 行业分级刻度分布
+
+| 行业级别 | 级别名称 | 表/数据集数量 | 字段数量 | 对应国标级别 |
+|---|---|---|---|---|
+{% for row in industry_dist %}| {{ row.code }} | {{ row.name }} | {{ row.table_count }} | {{ row.field_count }} | {{ row.gb_label }} |
+{% endfor %}
+
+## 6. 重要数据识别情况
+
+对照 GB/T 43697-2024 附录 G 及行业重要数据识别规则，共形成重要/核心数据候选 **{{ stats.candidates_total }}** 项，其中：
+- 已确认为核心数据：**{{ stats.confirmed_core }}** 项；
+- 已确认为重要数据：**{{ stats.confirmed_important }}** 项；
+- 经研判排除：**{{ stats.excluded_candidates }}** 项；
+- 待人工核定：**{{ stats.pending_candidates }}** 项。
+
+{% if confirmed_candidates %}
+| 序号 | 数据名称 | 所属系统 | 范围类型 | 核定级别 | 触发条款 | 研判结论说明 | 复核人 |
+|---|---|---|---|---|---|---|---|
+{% for c in confirmed_candidates %}| {{ loop.index }} | {{ c.data_name or "-" }} | {{ c.system_name }} | {{ c.scope_label }} | {{ c.conclusion_label }} | {{ c.matched_clauses | join("；") }} | {{ c.conclusion_reason or "-" }} | {{ c.reviewer or "-" }} |
+{% endfor %}
+{% else %}
+当前暂无已确认为重要或核心数据的条目。
+{% endif %}
+
+[待人工补充：重要数据专家评审会议纪要、目录报送渠道与监管备案安排]
+
+## 7. 存在的问题与风险
+
+### 7.1 字典与实库差异表
+
+| 差异状态 | 字段数量 | 处理口径 |
+|---|---|---|
+| 一致（matched） | {{ stats.dict_diffs.matched }} | 结构与注释一致 |
+| 类型或注释差异（mismatch） | {{ stats.dict_diffs.mismatch }} | 以实库类型为准，双源注释快照留痕 |
+| 仅实库新增（db_only） | {{ stats.dict_diffs.db_only }} | 已纳入实库梳理，建议同步更新数据字典 |
+| 仅字典存在（dict_only） | {{ stats.dict_diffs.dict_only }} | 已默认软排除，不计入正式资产基数 |
+
+### 7.2 质控核查风险项
+
+{% for chk in consistency.checks %}- **{{ chk.title }}**：{% if chk.status == 'pass' %}通过（0 项）{% elif chk.status == 'warn' %}提示关注（{{ chk.count }} 项）{% else %}高风险待整改（{{ chk.count }} 项）{% endif %}
+{% endfor %}
+
+[待人工补充：结合现场访谈与安全基线检查，补充访问控制、脱敏、审计日志、数据出境或第三方共享方面发现的具体现状差距]
+
+## 8. 分级保护措施建议
+
+根据本次实际命中的最高与各数据级别，对照规则包保护措施矩阵提出以下全生命周期安全管控建议：
+
+{% for group in protection_groups %}
+### 8.{{ loop.index }} {{ group.level_name }}（{{ group.level_code }} · 命中 {{ group.table_count }} 表 / {{ group.field_count }} 字段）
+
+| 生命周期环节 | 保护措施建议 | 标准依据 |
+|---|---|---|
+{% for ctrl in group.controls %}| {{ ctrl.stage }} | {{ ctrl.summary }} | {{ ctrl.basis }} |
+{% endfor %}
+{% endfor %}
+
+## 9. 后续动态维护建议
+
+a）**变更触发复评**：业务系统新建、改扩建、表结构重大变更、数据汇聚融合或对外共享场景变化时，应同步更新资产清单并重新执行分类分级研判；涉及重要/核心数据变更的，须按主管部门时限要求更新并报送目录。
+b）**定期年度复核**：建议至少每年开展一次全量数据资产与分类分级清单复核，抽检比例不低于 10%，重要数据目录保持 100% 复核覆盖。
+c）**规则包沉淀演进**：本项目定稿规则包可经脱敏后沉淀至团队规则库，随最新国家/行业标准修订持续迭代。
+
+[待人工补充：结合客户内部数据安全管理制度明确的年度审计周期、责任考核机制与技术平台落地路线图]
+
+## 10. 附件索引
+
+- **附件 1**：《数据分类分级清单》（Excel，含汇总统计、表/数据集级清单、字段级明细清单）
+- **附件 2**：《重要数据和核心数据目录》（Excel）
+- **附件 3**：《分级保护措施建议清单》（Excel / Markdown）
+- **附件 4**：人工复核与变更留痕记录（`journal.jsonl`）
